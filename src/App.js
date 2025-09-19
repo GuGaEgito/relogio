@@ -1,25 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+import {useState, useEffect} from 'react';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+function Relogio() {
+//variavel de estado que guarda a hora
+const [hora, setHora] = useState(new Date());
+
+useEffect(() => {
+  const idInterval = setInterval(()=>{
+    console.log('atualizando relogio')
+    setHora(new Date());
+  } ,1000)
+
+  return() => {
+    clearInterval(idInterval);
+    console.log('Relogio parado. Interval limpo.');
+  }
+
+},[]);
+
+
+// o que sera renderizado na tela do componente relogio
+return(
+  <div>
+    <h2>Relógio Digital </h2>
+    <p>A hora atual é {hora.toLocaleTimeString()}</p>
+  </div>
+)
+
+
+
+
+
+
 }
-
-export default App;
+export default Relogio;
